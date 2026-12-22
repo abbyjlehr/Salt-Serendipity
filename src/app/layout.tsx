@@ -9,7 +9,7 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 
 export const metadata: Metadata = {
   title: { default: "Salt & Serendipity", template: "%s | Salt & Serendipity" },
-  description: "A California lifestyle brand for people open to what happens next.",
+  description: "Serendipitous events and meetups in San Francisco for people open to what happens next.",
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",

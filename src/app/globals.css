@@ -510,3 +510,7 @@ body { background:#f7f5f2; }
   .event-drop-card h2 { font-size:clamp(2.75rem,14.5vw,3.8rem); line-height:.9; letter-spacing:-.045em; }
   .event-drop-card .event-drop-lede { min-height:auto; }
 }
+
+/* One event on the calendar: center the card instead of leaving an empty column */
+.event-drop-grid.event-drop-grid-single { width:100%; max-width:44rem; margin-inline:auto; grid-template-columns:minmax(0,1fr); }
+.event-drop-grid-single .event-drop-card .event-drop-lede { min-height:0; }
