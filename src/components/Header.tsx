@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./Logo";
 
-const links = [["Home", "/"], ["Events", "/events"], ["Partners", "/partners"]];
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Events", href: "/events" },
+  { label: "Partner", href: "mailto:contact@seaforthstrategies.com", external: true },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -16,10 +20,14 @@ export function Header() {
         <span className="menu-icon"><i /><i /></span><span className="menu-label">Menu</span>
       </button>
       <Logo />
-      <div className="header-actions"><Link href="/">Home</Link><Link href="/events">Events</Link><Link href="/partners">Partners</Link></div>
+      <div className="header-actions"><Link href="/">Home</Link><Link href="/events">Events</Link><a href="mailto:contact@seaforthstrategies.com">Partner</a></div>
       {open && <nav className="menu-drawer">
         <p>Salt &amp; Serendipity</p>
-        {links.map(([label, href], index) => <Link onClick={() => setOpen(false)} key={href} href={href}><span>0{index + 1}</span>{label}<b>↗</b></Link>)}
+        {links.map(({ label, href, external }, index) => external ? (
+          <a onClick={() => setOpen(false)} key={href} href={href}><span>0{index + 1}</span>{label}<b>↗</b></a>
+        ) : (
+          <Link onClick={() => setOpen(false)} key={href} href={href}><span>0{index + 1}</span>{label}<b>↗</b></Link>
+        ))}
       </nav>}
     </header>
   </>;

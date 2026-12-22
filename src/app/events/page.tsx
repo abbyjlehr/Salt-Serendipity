@@ -1,11 +1,31 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Script from "next/script";
 import { MotionReveal } from "@/components/MotionReveal";
 
+const events = [
+  {
+    title: "Beach & Brainstorm",
+    titleLines: ["Beach &", "Brainstorm"],
+    label: "Limited to 35 guests",
+    description: "Come with an idea, a problem, or something you are working through. Leave with new perspectives, useful introductions, and people you probably would not have met otherwise.",
+    details: ["Oct 3, 2026", "2-5 PM", "Moonlight State Beach", "Encinitas, CA", "Approval required"],
+    href: "https://luma.com/event/evt-OpbQUFayugU1hjL",
+    lumaEventId: "evt-OpbQUFayugU1hjL",
+  },
+  {
+    title: "Happy Hour",
+    titleLines: ["Happy", "Hour"],
+    label: "Free to attend",
+    description: "A curated happy hour for founders, creatives, professionals, business owners, and interesting people across San Diego. Come for a drink, meet someone working on something completely different, and let the right conversations happen.",
+    details: ["Oct 15, 2026", "4-6 PM", "333 Pacific", "Oceanside, CA", "Approval required"],
+    href: "https://luma.com/event/evt-1c0WNQUhLyCNkkZ",
+    lumaEventId: "evt-1c0WNQUhLyCNkkZ",
+  },
+];
+
 export const metadata: Metadata = {
-  title: "Beach & Brainstorm | Salt & Serendipity Events",
-  description: "Beach & Brainstorm is an approved-RSVP Salt & Serendipity gathering in Encinitas for ideas, connections, and possibility.",
+  title: "Events | Salt & Serendipity",
+  description: "Upcoming Salt & Serendipity gatherings, including Happy Hour and Beach & Brainstorm.",
 };
 
 export default function EventsPage() {
@@ -13,32 +33,35 @@ export default function EventsPage() {
     <Script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" strategy="afterInteractive" />
 
     <section className="event-drop-hero">
-      <div className="event-drop-shell">
-        <MotionReveal className="event-drop-art-wrap">
-          <Image src="/images/beach-brainstorm.png" alt="Beach and Brainstorm Salt & Serendipity event artwork" width={1254} height={1254} priority />
+      <div className="event-drop-shell event-drop-shell-stack">
+        <MotionReveal className="event-drop-intro" delay={0.04}>
+          <p className="eyebrow">Salt &amp; Serendipity</p>
+          <h1>Upcoming<br /><span>Events</span></h1>
+          <p>Two small gatherings for good people, real conversation, and the kind of chance connection that only happens when you show up.</p>
         </MotionReveal>
 
-        <MotionReveal className="event-drop-copy" delay={0.08}>
-          <p className="eyebrow">Salt &amp; Serendipity presents</p>
-          <h1>Beach &amp;<br /><span>Brainstorm</span></h1>
-          <p className="event-drop-lede">A curated beach hang for people building things, chasing ideas, and wanting to meet the kind of people who make life more interesting.</p>
+        <div className="event-drop-grid" aria-label="Upcoming events">
+          {events.map((event, index) => (
+            <MotionReveal className="event-drop-copy event-drop-card" key={event.lumaEventId} delay={0.1 + index * 0.08}>
+              <p className="eyebrow">{event.label}</p>
+              <h2>{event.titleLines[0]}<br /><span>{event.titleLines[1]}</span></h2>
+              <p className="event-drop-lede">{event.description}</p>
 
-          <div className="event-drop-details" aria-label="Event details">
-            <span>Oct 3</span>
-            <span>2-5 PM</span>
-            <span>Encinitas</span>
-            <span>Approved RSVP required</span>
-          </div>
+              <div className="event-drop-details" aria-label={`${event.title} event details`}>
+                {event.details.map((detail) => <span key={detail}>{detail}</span>)}
+              </div>
 
-          <a
-            href="https://luma.com/event/evt-OpbQUFayugU1hjL"
-            className="luma-checkout--button event-drop-button"
-            data-luma-action="checkout"
-            data-luma-event-id="evt-OpbQUFayugU1hjL"
-          >
-            Register for Event
-          </a>
-        </MotionReveal>
+              <a
+                href={event.href}
+                className="luma-checkout--button event-drop-button"
+                data-luma-action="checkout"
+                data-luma-event-id={event.lumaEventId}
+              >
+                Register for Event
+              </a>
+            </MotionReveal>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -47,11 +70,12 @@ export default function EventsPage() {
         <MotionReveal className="event-drop-note-grid">
           <div>
             <p className="eyebrow">The vibe</p>
-            <h2>Ideas. Connections. Possibilities.</h2>
+            <h2>A lighter way to meet.</h2>
           </div>
-          <p>Bring the thing you are thinking about, building, launching, changing, or trying to figure out. We&apos;ll keep it easy, social, and intentional so the right conversations have room to happen.</p>
+          <p>Come by for relaxed gatherings with people who are open to conversation, collaboration, and the small surprises that happen when the room feels right.</p>
         </MotionReveal>
       </div>
     </section>
   </>;
 }
+

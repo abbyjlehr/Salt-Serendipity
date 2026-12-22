@@ -11,7 +11,7 @@ export default function Home() {
         <MotionReveal><p className="eyebrow">Salt &amp; Serendipity · California</p></MotionReveal>
         <MotionReveal delay={.08}><h1>Show up.<br /><span className="serif">See what happens.</span></h1></MotionReveal>
         <MotionReveal delay={.16}><p>A coastal club for low-pressure plans, good people, and opportunities you only find by being there.</p></MotionReveal>
-        <MotionReveal delay={.22} className="hero-actions"><Link className="button button-light" href="/events">Events</Link><Link className="button button-ghost" href="/partners">Partners</Link></MotionReveal>
+        <MotionReveal delay={.22} className="hero-actions"><Link className="button button-light" href="/events">Events</Link><a className="button button-ghost" href="mailto:contact@seaforthstrategies.com">Partner</a></MotionReveal>
       </div>
     </section>
 
@@ -37,7 +37,7 @@ export default function Home() {
     </section>
 
     <section className="cute-cta">
-      <div className="shell"><MotionReveal><p className="eyebrow">Partners</p><h2>Have a cute idea<br /><span className="serif">for the club?</span></h2><p>For venues, brands, creators, founders, and people who know a good thing when they see one.</p><Link className="button button-ghost" href="/partners">Partner inquiry</Link></MotionReveal></div>
+      <div className="shell"><MotionReveal><p className="eyebrow">Partners</p><h2>Have a cute idea<br /><span className="serif">for the club?</span></h2><p>For venues, brands, creators, founders, and people who know a good thing when they see one.</p><a className="button button-ghost" href="mailto:contact@seaforthstrategies.com">Partner inquiry</a></MotionReveal></div>
     </section>
   </>;
 }
