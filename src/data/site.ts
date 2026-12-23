@@ -1,5 +1,5 @@
 export const contactEmail = "contact@seaforthstrategies.com";
-export const instagramUrl = "https://www.instagram.com/abbylehrrr";
+export const instagramUrl = "https://www.instagram.com/SaltXSerendipity";
 
 export const navLinks = [
   { label: "Events", href: "/events" },
