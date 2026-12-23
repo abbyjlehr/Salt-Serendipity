@@ -31,7 +31,7 @@ export default function Home() {
       <Link href={`/events#${next.slug}`} className="shell ticket">
         <span className="ticket-date"><span>{date.month}</span><strong>{date.day}</strong><span>{date.weekday}</span></span>
         <span className="ticket-body"><span className="ticket-tag">{next.tag}</span><h2 id="next-event-title">{next.title}</h2><span>{next.summary}</span></span>
-        <span className="ticket-meta"><span>{date.time}</span><span>{next.city}</span><span>{next.venue ?? "Venue to be announced"}</span><b>Event details</b></span>
+        <span className="ticket-meta"><span>{date.time}</span><span>{next.city}</span><span>{next.venue ?? "Venue TBD"}</span><b>Event details</b></span>
       </Link>
     </section>}
 
@@ -54,7 +54,7 @@ export default function Home() {
     <JoinSection />
 
     <section className="section">
-      <div className="shell partner-cta"><h2>Have a space, a brand, or an idea?</h2><p>We are looking for Bay Area venues and sponsors to help make these happen.</p><Link className="button" href="/partner">Partner with us</Link></div>
+      <div className="shell partner-cta"><h2>Have a space, a brand, or an idea?</h2><p>Sponsor an event, host one, or share something people will love.</p><Link className="button" href="/partner">Partner with us</Link></div>
     </section>
   </>;
 }

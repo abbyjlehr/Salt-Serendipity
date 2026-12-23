@@ -8,6 +8,8 @@ export type ClubEvent = {
   showEndTime: boolean;
   city: string;
   venue: string | null;
+  /** Paste the Luma event link here when tickets go on sale. */
+  ticketUrl: string | null;
   tag: string;
   summary: string;
   description: string;
@@ -26,6 +28,7 @@ const events: ClubEvent[] = [
     showEndTime: false,
     city: "San Francisco",
     venue: null,
+    ticketUrl: null,
     tag: "Our first Bay Area event",
     summary: "Cold water, new people, and a very good reason to get out on a Sunday morning.",
     description: "Come take the plunge with us. You do not need to know anyone, and you do not need to have done it before. It is hard to stay strangers after that.",

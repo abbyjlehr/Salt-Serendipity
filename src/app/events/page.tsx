@@ -29,10 +29,13 @@ export default function EventsPage() {
             <p className="event-lede">{event.description}</p>
             <dl>
               <div><dt>When</dt><dd><time dateTime={event.startsAt}>{date.full}<br />{date.time}</time></dd></div>
-              <div><dt>Where</dt><dd>{event.city}<br />{event.venue ?? "Venue to be announced"}</dd></div>
+              <div><dt>Where</dt><dd>{event.city}<br />{event.venue ?? "Venue TBD"}</dd></div>
+              <div><dt>Tickets</dt><dd>{event.ticketUrl ? "On sale now" : "Coming soon"}</dd></div>
               <div><dt>Bring</dt><dd>{event.bring.join(", ")}</dd></div>
             </dl>
-            <Link className="button" href="#join">Get the venue first</Link>
+            {event.ticketUrl
+              ? <a className="button" href={event.ticketUrl} target="_blank" rel="noreferrer">Get your ticket</a>
+              : <Link className="button" href="#join">Hear when tickets open</Link>}
             {event.note && <p className="form-note">{event.note}</p>}
           </div>
         </article>;
