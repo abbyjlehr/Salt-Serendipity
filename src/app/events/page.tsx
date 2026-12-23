@@ -36,6 +36,7 @@ export default function EventsPage() {
             {event.ticketUrl
               ? <a className="button" href={event.ticketUrl} target="_blank" rel="noreferrer">Get your ticket</a>
               : <Link className="button" href="#join">Hear when tickets open</Link>}
+            <p className="liability"><strong>You attend at your own risk.</strong> Salt &amp; Serendipity is not liable for injury, illness, loss or damage, to the fullest extent the law allows. By registering or attending, you agree to our <Link className="text-link" href="/event-terms">event terms</Link>.</p>
             {event.note && <p className="form-note">{event.note}</p>}
           </div>
         </article>;

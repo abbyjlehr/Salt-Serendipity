@@ -9,6 +9,7 @@ export function Footer() {
       <nav aria-label="Footer">
         {navLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
         <Link href="/contact">Contact</Link>
+        <Link href="/event-terms">Event terms</Link>
         <a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a>
       </nav>
     </div>
