@@ -13,7 +13,8 @@ export async function POST(request: Request) {
 
   const webhookUrl = process.env.EMAIL_LIST_WEBHOOK_URL;
   if (!webhookUrl) {
-    return NextResponse.json({ success: true, mode: "placeholder" });
+    // Never report success here: the signup would be lost.
+    return NextResponse.json({ error: "Signups are not connected yet.", code: "list_not_connected" }, { status: 503 });
   }
 
   const response = await fetch(webhookUrl, {

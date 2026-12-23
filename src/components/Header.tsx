@@ -1,32 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { navLinks } from "@/data/site";
 import { Logo } from "./Logo";
-
-const links = [
-  { label: "Home", href: "/" },
-  { label: "Events", href: "/events" },
-  { label: "Partner", href: "/partner" },
-];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const close = () => setOpen(false);
 
-  return <>
-    <div className="announcement">Built for action · Open to serendipity</div>
-    <header className="site-header">
-      <button aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)} className="header-menu">
-        <span className="menu-icon"><i /><i /></span><span className="menu-label">Menu</span>
-      </button>
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return <header className="site-header">
+    <div className="shell header-row">
       <Logo />
-      <div className="header-actions"><Link href="/">Home</Link><Link href="/events">Events</Link><Link href="/partner">Partner</Link></div>
-      {open && <nav className="menu-drawer">
-        <p>Salt &amp; Serendipity</p>
-        {links.map(({ label, href }, index) => (
-          <Link onClick={() => setOpen(false)} key={href} href={href}><span>0{index + 1}</span>{label}<b>↗</b></Link>
-        ))}
-      </nav>}
-    </header>
-  </>;
+      <nav id="site-nav" aria-label="Main" className={open ? "site-nav is-open" : "site-nav"}>
+        {navLinks.map(({ label, href }) => <Link key={href} href={href} onClick={close} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
+      </nav>
+      <div className="header-end">
+        <Link className="button button-small" href="/#join" onClick={close}>Join<span className="wide-only">&nbsp;the list</span></Link>
+        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+      </div>
+    </div>
+  </header>;
 }

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { PartnerForm } from "@/components/PartnerForm";
+import { InquiryForm } from "@/components/InquiryForm";
 
-export const metadata: Metadata = { title: "Partner", description: "Sponsor or host a Salt & Serendipity event in San Francisco." };
+export const metadata: Metadata = { title: "Partner", description: "Sponsor or host a Salt & Serendipity event in the San Francisco Bay Area." };
 
 export default function PartnerPage() {
-  return <>
-    <section className="page-hero partners-hero"><div className="shell"><p className="eyebrow">Partner</p><h1>Help make <span className="serif">it happen.</span></h1><p>We are looking for San Francisco sponsors, venues, and brands to help bring good people together.</p></div></section>
-    <section className="partners-form-section"><div className="shell partners-form-shell"><div className="partner-form-card">
-      <div className="partner-form-intro"><p className="eyebrow">Sponsorship inquiry</p><h2>Tell us the idea.</h2><p>Sponsor an event, offer a space, or suggest something we have not thought of yet.</p></div>
-      <PartnerForm />
-    </div></div></section>
-  </>;
+  return <section className="page-form"><div className="shell page-form-grid">
+    <div className="page-form-copy">
+      <h1>Help us <em>make it happen.</em></h1>
+      <p>We are just getting started in the Bay Area, and the right partners will shape what this becomes.</p>
+      <ul><li><h2>Sponsor an event</h2><p>Help cover the costs and meet the people who come.</p></li><li><h2>Offer a space</h2><p>We need a venue for our first cold plunge, and more after that.</p></li><li><h2>Share a product</h2><p>Coffee, towels, snacks. Things people will actually use on the day.</p></li></ul>
+    </div>
+    <InquiryForm subject="Salt & Serendipity sponsorship" askCompany messageLabel="What do you have in mind?" topics={["Sponsoring an event", "Offering a venue", "Sharing a product", "Something else"]} />
+  </div></section>;
 }

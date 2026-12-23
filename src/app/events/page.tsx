@@ -1,60 +1,44 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { MotionReveal } from "@/components/MotionReveal";
+import { JoinSection } from "@/components/JoinSection";
+import { eventDate, getUpcomingEvents } from "@/data/events";
 
-const events = [
-  {
-    title: "Cold Plunge",
-    titleLines: ["Cold", "Plunge"],
-    label: "Our first San Francisco event",
-    description: "Start your Sunday with cold water and new people. It is hard to stay strangers after that.",
-    details: ["Sun, Feb 28, 2027", "10 AM", "San Francisco, CA", "Venue TBD"],
-  },
-];
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Upcoming Salt & Serendipity meetups in San Francisco, starting with a cold plunge on February 28, 2027.",
+  description: "Upcoming Salt & Serendipity events and meetups around the San Francisco Bay Area.",
 };
 
 export default function EventsPage() {
+  const events = getUpcomingEvents();
+
   return <>
-    <section className="event-drop-hero">
-      <div className="event-drop-shell event-drop-shell-stack">
-        <MotionReveal className="event-drop-intro" delay={0.04}>
-          <p className="eyebrow">San Francisco</p>
-          <h1>Upcoming<br /><span>Events</span></h1>
-          <p>Meetups for good people, real conversation, and the kind of chance connection that only happens when you show up.</p>
-        </MotionReveal>
+    <section className="page-head"><div className="shell"><h1>What&rsquo;s on</h1><p>Come alone or bring someone good. Most people will be meeting for the first time.</p></div></section>
 
-        <div className={`event-drop-grid${events.length === 1 ? " event-drop-grid-single" : ""}`} aria-label="Upcoming events">
-          {events.map((event, index) => (
-            <MotionReveal className="event-drop-copy event-drop-card" key={event.title} delay={0.1 + index * 0.08}>
-              <p className="eyebrow">{event.label}</p>
-              <h2>{event.titleLines[0]}<br /><span>{event.titleLines[1]}</span></h2>
-              <p className="event-drop-lede">{event.description}</p>
-
-              <div className="event-drop-details" aria-label={`${event.title} event details`}>
-                {event.details.map((detail) => <span key={detail}>{detail}</span>)}
-              </div>
-
-              <Link href="/#join-list" className="event-drop-button">Get the details first</Link>
-            </MotionReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section className="event-drop-note">
-      <div className="shell">
-        <MotionReveal className="event-drop-note-grid">
-          <div>
-            <p className="eyebrow">The vibe</p>
-            <h2>A lighter way to meet.</h2>
+    <div className="shell event-list">
+      {events.length === 0 && <div className="event-empty"><h2>The next one is being planned</h2><p>Join the list below and you will hear about it first.</p></div>}
+      {events.map((event) => {
+        const date = eventDate(event);
+        return <article className="event" id={event.slug} key={event.slug}>
+          <div className="event-image"><Image src={event.image.src} alt={event.image.alt} fill sizes="(min-width: 60rem) 40vw, 100vw" loading="eager" /></div>
+          <div className="event-copy">
+            <p className="ticket-tag">{event.tag}</p>
+            <h2>{event.title}</h2>
+            <p className="event-lede">{event.description}</p>
+            <dl>
+              <div><dt>When</dt><dd><time dateTime={event.startsAt}>{date.full}<br />{date.time}</time></dd></div>
+              <div><dt>Where</dt><dd>{event.city}<br />{event.venue ?? "Venue to be announced"}</dd></div>
+              <div><dt>Bring</dt><dd>{event.bring.join(", ")}</dd></div>
+            </dl>
+            <Link className="button" href="#join">Get the venue first</Link>
+            {event.note && <p className="form-note">{event.note}</p>}
           </div>
-          <p>Come by for relaxed gatherings with people who are open to conversation, collaboration, and the small surprises that happen when the room feels right.</p>
-        </MotionReveal>
-      </div>
-    </section>
+        </article>;
+      })}
+    </div>
+
+    <JoinSection />
   </>;
 }
